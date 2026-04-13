@@ -2507,10 +2507,13 @@
   .single-shop .content-box h2{
     font-size: 35px;
     line-height: 40px;
+    left: 10px;
   }
 
   .page-title.contact-page .content-box h1{
     margin-bottom: 30px;
+    width: 300px;
+    left: 60px;
   }
 
   .contact-section .contact-info .single-info-box{

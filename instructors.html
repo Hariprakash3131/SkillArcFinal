@@ -50,11 +50,227 @@
 	<link rel="stylesheet" href="assets/css/new-ui.scss">
 	<!-- Responsive CSS -->
 	<link rel="stylesheet" href="assets/css/responsive.css">
+	<link rel="stylesheet" href="/assets/css/mobile-header.css">
 
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
 <style>
+	.skillarc-about-hero {
+		position: relative;
+		overflow: hidden;
+		padding: 170px 0 100px;
+	}
+
+	.skillarc-about-hero .image-box {
+		pointer-events: none;
+	}
+
+	.skillarc-about-hero .content-box {
+		position: relative;
+		z-index: 2;
+		max-width: 760px;
+		margin: 0 auto;
+		padding: 0 16px;
+	}
+
+	.skillarc-about-hero h1 {
+		font-size: clamp(40px, 5vw, 72px);
+		line-height: 1.08;
+		text-wrap: balance;
+		margin-bottom: 18px;
+	}
+
+	.skillarc-about-hero .page-breadcrumb {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+	}
+
+	.skillarc-about-hero .page-breadcrumb li {
+		float: none;
+	}
+
+	.skillarc-about-hero .image-1 img {
+		width: min(250px, 22vw);
+		height: auto;
+	}
+
+	.skillarc-about-hero .image-2 img {
+		width: min(210px, 18vw);
+		height: auto;
+	}
+
+	.skillarc-about-hero .image-3 img {
+		width: min(200px, 16vw);
+		height: auto;
+	}
+
+	.skillarc-about-hero .image-4 img {
+		width: min(340px, 25vw);
+		height: auto;
+	}
+
+	@media (max-width: 1199px) {
+		.skillarc-about-hero {
+			padding: 150px 0 84px;
+		}
+
+		.skillarc-about-hero h1 {
+			max-width: 680px;
+			margin-left: auto;
+			margin-right: auto;
+		}
+
+		.skillarc-about-hero .image-1 img {
+			width: min(210px, 20vw);
+		}
+
+		.skillarc-about-hero .image-4 img {
+			width: min(280px, 23vw);
+		}
+	}
+
+	@media (max-width: 991px) {
+		.skillarc-about-hero {
+			padding: 132px 0 64px;
+			background: linear-gradient(180deg, #ffffff 0%, #f7f9ff 100%);
+			display: flex;
+			flex-direction: column;
+		}
+
+		.skillarc-about-hero .container {
+			order: 1;
+		}
+
+		.skillarc-about-hero .content-box {
+			max-width: 100%;
+			padding: 0 8px;
+			text-align: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.skillarc-about-hero h1 {
+			font-size: clamp(32px, 5.5vw, 48px);
+			line-height: 1.14;
+			max-width: 560px;
+			width: 100%;
+			margin-left: auto;
+			margin-right: auto;
+			text-wrap: initial;
+			overflow-wrap: anywhere;
+			text-align: center;
+		}
+
+		.skillarc-about-hero .page-breadcrumb {
+			justify-content: center;
+			width: 100%;
+		}
+
+		.skillarc-about-hero .image-box {
+			order: 2;
+			position: relative;
+			inset: auto;
+			display: flex;
+			align-items: flex-end;
+			justify-content: center;
+			gap: 18px;
+			margin-top: 28px;
+			padding: 0 20px;
+			pointer-events: none;
+		}
+
+		.skillarc-about-hero .image-box figure {
+			position: relative;
+			inset: auto;
+			margin: 0;
+		}
+
+		.skillarc-about-hero .image-2 img,
+		.skillarc-about-hero .image-3 img {
+			width: 150px;
+			max-width: 100%;
+			height: auto;
+		}
+
+		.skillarc-about-hero .image-2 {
+			transform: translateY(6px);
+		}
+
+		.skillarc-about-hero .image-3 {
+			transform: translateY(-6px);
+		}
+	}
+
+	@media (max-width: 767px) {
+		.skillarc-about-hero {
+			padding: 118px 0 44px;
+			min-height: auto;
+		}
+
+		.skillarc-about-hero .container {
+			padding-left: 18px;
+			padding-right: 18px;
+		}
+
+		.skillarc-about-hero .content-box {
+			padding: 0;
+		}
+
+		.skillarc-about-hero h1 {
+			font-size: 30px;
+			line-height: 1.16;
+			margin-bottom: 12px;
+			max-width: 100%;
+		}
+
+		.skillarc-about-hero .page-breadcrumb {
+			gap: 6px;
+		}
+
+		.skillarc-about-hero .image-box {
+			gap: 12px;
+			margin-top: 22px;
+			padding: 0 14px;
+		}
+
+		.skillarc-about-hero .image-2 img,
+		.skillarc-about-hero .image-3 img {
+			width: 118px;
+		}
+	}
+
+	@media (max-width: 575px) {
+		.skillarc-about-hero {
+			padding: 108px 0 38px;
+		}
+
+		.skillarc-about-hero h1 {
+			font-size: 24px;
+			line-height: 1.2;
+		}
+
+		.skillarc-about-hero .page-breadcrumb li,
+		.skillarc-about-hero .page-breadcrumb li a {
+			font-size: 14px;
+		}
+
+		.skillarc-about-hero .image-box {
+			gap: 10px;
+			margin-top: 18px;
+		}
+
+		.skillarc-about-hero .image-2 img,
+		.skillarc-about-hero .image-3 img {
+			width: 92px;
+		}
+	}
+
 	.footer.footer-skillarc {
 		background: #034edc;
 		color: #fff;
@@ -376,46 +592,22 @@
 			<div class="row">
 				<div class="col-30 left-col align-self-center">
 					<div class="site-logo">
-						<a href="index.html"><img src="assets/img/our-images/logo.svg"  alt="Skillarc"></a>
+						<a href="/index.html"><img src="/assets/img/our-images/logo.svg" alt="Skillarc"></a>
 					</div>
+				</div>
 
-
-				</div><!-- End Col -->
-
-				<div class="col-40 justify-content-center  flex d-flex align-self-center mr-[30px]">
+				<div class="col-40 justify-content-center flex d-flex align-self-center mr-[30px]">
 					<nav id="main-menu">
 						<ul>
-							<li>
-								<a href="./index.html">Home</a>
-							</li>
-							<li>
-								<a href="/Our/ourservices.html">Our Services</a>
-							</li>
-							<li>
-								<a href="/project.html">Our Projects</a>
-							</li>
-							<li>
-								<a href="./instructors.html">About Us</a>
-							</li>
-							<li>
-								<a href="./contact.html">Contact</a>
-							</li>
-							<li>
-								<a href="./teammembers.html">Team Members</a>
-							</li>
-							<!-- <li class="menu-item-has-children">
-								<a href="#">Pages</a>
-								<ul class="sub-menu">
-									<li><a href="login.html">Login</a></li>
-									<li><a href="register.html">Register</a></li>
-									<li><a href="teammembers.html">Team Members</a></li>
-									<li><a href="404.html">404</a></li>
-								</ul>
-							</li> -->
-							<li>
+							<li><a href="/index.html">Home</a></li>
+							<li><a href="/Our/ourservices.html">Our Services</a></li>
+							<li><a href="/project.html">Our Projects</a></li>
+							<li><a href="/instructors.html">About Us</a></li>
+							<li><a href="/contact.html">Contact</a></li>
+							<li><a href="/teammembers.html">Team Members</a></li>
 						</ul>
 					</nav>
-				</div><!-- End Col -->
+				</div>
 
 				<div class="col-30 right-col align-self-center text-end">
 					<div class="course_cat">
@@ -437,29 +629,25 @@
 							</li>
 						</ul>
 					</div>
-					<!-- <a href="#" class="bt login-btn">Login / Register</a> -->
 				</div>
 
-				<ul class='mobile_menu'>
+				<div class="mobile-nav-toggle-wrap">
+					<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNavPanel" aria-label="Toggle navigation menu">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+				</div>
+			</div>
 
-					<li>
-						<a href="./index.html">Home</a>
-					</li>
-					<li>
-						<a href="">Our Services</a>
-					</li>
-					<li>
-						<a href="">Our Projects</a>
-					</li>
-					<li>
-						<a href="./instructors.html">About Us</a>
-					</li>
-					<li>
-						<a href="./contact.html">Contact</a>
-					</li>
-					<li>
-						<a href="./teammembers.html">Team Members</a>
-					</li>
+			<div id="mobileNavPanel" class="mobile-nav-panel" hidden>
+				<ul class="mobile-menu-list">
+					<li><a href="/index.html">Home</a></li>
+					<li><a href="/Our/ourservices.html">Our Services</a></li>
+					<li><a href="/project.html">Our Projects</a></li>
+					<li><a href="/instructors.html">About Us</a></li>
+					<li><a href="/contact.html">Contact</a></li>
+					<li><a href="/teammembers.html">Team Members</a></li>
 				</ul>
 			</div>
 		</div>
@@ -519,12 +707,12 @@
 
 
     <!-- page-title -->
-    <section class="page-title centred">
+    <section class="page-title centred skillarc-about-hero">
         <div class="image-box">
-            <figure class="image-1"><img src="/about/images/resource/page-title-1.png" alt=""></figure>
+            <!-- <figure class="image-1"><img src="/about/images/resource/page-title-1.png" alt=""></figure> -->
             <figure class="image-2 flot-bob-y"><img src="/about/images/resource/page-title-2.png" alt=""></figure>
             <figure class="image-3 flot-bob-y"><img src="/about/images/resource/page-title-3.png" alt=""></figure>
-            <figure class="image-4 flot-bob-y"><img src="/Our/images/resource/banner-img-10.png" alt=""></figure>
+            <!-- <figure class="image-4 flot-bob-y"><img src="/Our/images/resource/banner-img-10.png" alt=""></figure> -->
         </div>
         <div class="container">
             <div class="content-box">
@@ -1014,7 +1202,7 @@
 
 <!-- main-js -->
 <script src="/about/js/script.js"></script>
+<script src="/assets/js/mobile-header.js"></script>
 
 </body><!-- End of .page_wrapper -->
 </html>
-

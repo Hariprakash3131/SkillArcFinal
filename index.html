@@ -41,9 +41,6 @@
 	<link rel="stylesheet" href="assets/css/style.css?v=0.0.1">
 	<link rel="stylesheet" href="assets/css/custom.css">
 		<link rel="stylesheet" href="assets/css/new-ui.scss">
-	<!-- Responsive CSS -->
-	<link rel="stylesheet" href="assets/css/responsive.css">
-
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:ital,wght@0,200..800;1,200..800&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
@@ -53,6 +50,167 @@
         margin-top: 220px;
         }
     }
+
+	#navigation {
+		border-bottom: 1px solid #e9eef4;
+	}
+
+	.mobile-nav-toggle-wrap,
+	.mobile-nav-panel {
+		display: none;
+	}
+
+	.mobile-nav-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		border: 1px solid #d8e1ec;
+		border-radius: 14px;
+		background: #ffffff;
+		color: #10243c;
+		padding: 0;
+		box-shadow: 0 10px 24px rgba(16, 36, 60, 0.08);
+		transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+	}
+
+	.mobile-nav-toggle span {
+		display: block;
+		width: 20px;
+		height: 2px;
+		margin: 3px 0;
+		background: currentColor;
+		border-radius: 999px;
+		transition: transform 0.25s ease, opacity 0.25s ease;
+	}
+
+	.mobile-nav-toggle[aria-expanded="true"] {
+		background: #0d5ff9;
+		border-color: #0d5ff9;
+		color: #ffffff;
+	}
+
+	.mobile-nav-toggle[aria-expanded="true"] span:nth-child(1) {
+		transform: translateY(8px) rotate(45deg);
+	}
+
+	.mobile-nav-toggle[aria-expanded="true"] span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.mobile-nav-toggle[aria-expanded="true"] span:nth-child(3) {
+		transform: translateY(-8px) rotate(-45deg);
+	}
+
+	.mobile-nav-panel {
+		position: absolute;
+		top: calc(100% + 12px);
+		left: 12px;
+		right: 12px;
+		padding: 16px;
+		background: #ffffff;
+		border: 1px solid #e9eef4;
+		border-radius: 20px;
+		box-shadow: 0 24px 48px rgba(16, 36, 60, 0.16);
+	}
+
+	.mobile-menu-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.mobile-menu-list li + li {
+		border-top: 1px solid #edf2f7;
+	}
+
+	.mobile-menu-list a {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 14px 4px;
+		color: #10243c;
+		font-size: 16px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.mobile-menu-list a:hover,
+	.mobile-menu-list a:focus {
+		color: #0d5ff9;
+	}
+
+	@media only screen and (max-width: 991px) {
+		#navigation {
+			padding: 14px 0;
+		}
+
+		#navigation .container-fluid {
+			position: relative;
+			padding-left: 16px;
+			padding-right: 16px;
+		}
+
+		#navigation .row {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			flex-wrap: nowrap;
+			gap: 12px;
+		}
+
+		#navigation .justify-content-center.col-40,
+		#navigation .right-col {
+			display: none !important;
+		}
+
+		#navigation .left-col {
+			display: flex;
+			align-items: center;
+			flex: 1 1 auto;
+			width: auto !important;
+			max-width: calc(100% - 72px) !important;
+			min-width: 0;
+		}
+
+		#navigation .col-30,
+		#navigation .col-40 {
+			max-width: none !important;
+		}
+
+		.site-logo {
+			display: flex;
+			align-items: center;
+			max-width: 100%;
+		}
+
+		.site-logo img {
+			width: 160px;
+			max-width: 100%;
+			height: auto;
+		}
+
+		.mobile-nav-toggle-wrap {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			flex: 0 0 48px;
+			width: 48px;
+			max-width: 48px;
+			min-width: 48px;
+		}
+
+		.mobile-nav-toggle {
+			display: inline-flex !important;
+			width: 48px;
+			height: 48px;
+		}
+
+		.mobile-nav-panel.is-open {
+			display: block;
+		}
+	}
     </style>
 </head>
 
@@ -98,8 +256,6 @@
 					<div class="site-logo">
 						<a href="index.html"><img src="assets/img/our-images/logo.svg"  alt="Skillarc"></a>
 					</div>
-
-
 				</div><!-- End Col -->
 
 				<div class="col-40 justify-content-center  flex d-flex align-self-center mr-[30px]">
@@ -123,16 +279,6 @@
 							<li>
 								<a href="./teammembers.html">Team Members</a>
 							</li>
-							<!-- <li class="menu-item-has-children">
-								<a href="#">Pages</a>
-								<ul class="sub-menu">
-									<li><a href="login.html">Login</a></li>
-									<li><a href="register.html">Register</a></li>
-									<li><a href="teammembers.html">Team Members</a></li>
-									<li><a href="404.html">404</a></li>
-								</ul>
-							</li> -->
-							<li>
 						</ul>
 					</nav>
 				</div><!-- End Col -->
@@ -160,17 +306,25 @@
 					<!-- <a href="#" class="bt login-btn">Login / Register</a> -->
 				</div>
 
-				<ul class='mobile_menu'>
+				<div class="mobile-nav-toggle-wrap">
+					<button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="mobileNavPanel" aria-label="Toggle navigation menu">
+						<span></span>
+						<span></span>
+						<span></span>
+					</button>
+				</div>
+			</div>
 
+			<div id="mobileNavPanel" class="mobile-nav-panel" hidden>
+				<ul class="mobile-menu-list">
 					<li>
 						<a href="./index.html">Home</a>
 					</li>
 					<li>
-<a href="/Our/ourservices.html">Our Services</a>
-
+						<a href="/Our/ourservices.html">Our Services</a>
 					</li>
 					<li>
-						<a href="/project.html">Our Projects</a>
+						<a href="./project.html">Our Projects</a>
 					</li>
 					<li>
 						<a href="./instructors.html">About Us</a>
@@ -1460,8 +1614,56 @@
 	<script src="assets/js/slick.js"></script>
 	<!-- scripts js -->
 	<script src="assets/js/scripts.js"></script>
+	<script>
+		document.addEventListener('DOMContentLoaded', function () {
+			var toggleButton = document.querySelector('.mobile-nav-toggle');
+			var mobilePanel = document.getElementById('mobileNavPanel');
+
+			if (!toggleButton || !mobilePanel) {
+				return;
+			}
+
+			function closeMobileMenu() {
+				toggleButton.setAttribute('aria-expanded', 'false');
+				mobilePanel.hidden = true;
+				mobilePanel.classList.remove('is-open');
+			}
+
+			function openMobileMenu() {
+				toggleButton.setAttribute('aria-expanded', 'true');
+				mobilePanel.hidden = false;
+				mobilePanel.classList.add('is-open');
+			}
+
+			toggleButton.addEventListener('click', function () {
+				var isExpanded = toggleButton.getAttribute('aria-expanded') === 'true';
+
+				if (isExpanded) {
+					closeMobileMenu();
+					return;
+				}
+
+				openMobileMenu();
+			});
+
+			document.addEventListener('click', function (event) {
+				if (!mobilePanel.contains(event.target) && !toggleButton.contains(event.target)) {
+					closeMobileMenu();
+				}
+			});
+
+			window.addEventListener('resize', function () {
+				if (window.innerWidth > 991) {
+					closeMobileMenu();
+				}
+			});
+
+			mobilePanel.querySelectorAll('a').forEach(function (link) {
+				link.addEventListener('click', closeMobileMenu);
+			});
+		});
+	</script>
 	
 </body>
 
 </html>
-
